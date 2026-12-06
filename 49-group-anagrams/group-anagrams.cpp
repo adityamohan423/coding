@@ -6,9 +6,17 @@ public:
         unordered_map<string,vector<string>> mpp;
 
         for(int i = 0; i < strs.size(); i++){
-            string s = strs[i];
-            sort(s.begin(),s.end());
-            mpp[s].push_back(strs[i]);
+            vector<int> freq(26,0);
+            for(int j = 0; j < strs[i].size(); j++){
+                freq[strs[i][j] - 'a']++;
+            }
+
+            string key = "";
+            for(int j = 0; j < 26; j++){
+                key += to_string(freq[j]) + '#';
+            }
+
+            mpp[key].push_back(strs[i]);
         }
 
         vector<vector<string>> ans;
