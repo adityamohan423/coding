@@ -21,7 +21,7 @@ public:
 
         vector<vector<string>> ans;
 
-        for(auto it:mpp){
+        for(auto &it:mpp){
             ans.push_back(it.second);
         }
 
